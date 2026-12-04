@@ -1,20 +1,19 @@
-
-FROM golang:1.24-alpine AS builder
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
-COPY go.mod go.sum ./
-RUN go mod download
+COPY package*.json ./
+
+RUN npm install
 
 COPY . .
-RUN go build -o server .
 
-FROM alpine:latest
+RUN npm run build
 
-WORKDIR /app
+FROM nginx:alpine
 
-COPY --from=builder /app/server .
+COPY --from=builder /app/dist /usr/share/nginx/html
 
-EXPOSE 8080
+EXPOSE 80
 
-CMD ["./server"]
+CMD ["nginx", "-g", "daemon off;"]
