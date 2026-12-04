@@ -1,4 +1,4 @@
-const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://livepulse-p4jj.onrender.com').replace(/\/+$/, '')
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://livepulse-1.onrender.com').replace(/\/+$/, '')
 
 const TOKEN_STORAGE_KEY = 'livepulse_token'
 const USER_STORAGE_KEY = 'livepulse_user'
