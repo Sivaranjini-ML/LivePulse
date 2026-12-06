@@ -16,7 +16,6 @@ import (
 	"livepulse/backend/services"
 
 	"github.com/gin-gonic/gin"
-	"github.com/gin-contrib/cors"
 )
 
 func main() {
@@ -65,19 +64,6 @@ func main() {
 
 	// Configure Gin router and routes.
 	router := gin.Default()
-	router.Use(cors.New(cors.Config{
-    AllowOrigins: []string{
-        "https://live-pulse-fttg-33pruot5j-live-pulse3.vercel.app",
-        "https://live-pulse-fttg-steel.vercel.app",
-    },
-    AllowMethods: []string{
-        "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS",
-    },
-    AllowHeaders: []string{
-        "Origin", "Content-Type", "Accept", "Authorization",
-    },
-    AllowCredentials: true,
-}))
 	if err := router.SetTrustedProxies(nil); err != nil {
 		log.Printf("startup: warning setting trusted proxies: %v", err)
 	}
